@@ -1,26 +1,25 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import LoginPage from "../pages/auth/LoginPage";
-import ProtectedRoute from "../components/auth/ProtectedRoute";
-import OverviewPage from "../pages/OverviewPage";
 import DashboardLayout from "../components/layout/DashboardLayout";
-
+import OverviewPage from "../pages/OverviewPage";
+import MySkillsPage from "../pages/skills/MySkillsPage";
+import WalletPage from "../pages/wallet/WalletPage";
+import SwapsPage from "../pages/swaps/SwapsPage";
 
 export default function AppRoute() {
   return (
     <Routes>
-      {/* صفحة تسجيل الدخول متاحة للزوار */}
       <Route path="/login" element={<LoginPage />} />
 
-      {/* مسارات الداشبورد محمية بالتوكن والصلاحية */}
-      <Route element={<ProtectedRoute allowedRoles={["member", "admin"]} />}>
-        <Route path="/dashboard" element={<DashboardLayout />}>
-          <Route index element={<OverviewPage />} />
-          <Route path="*" element={<OverviewPage />} />
-
-        </Route>
+      {/* مسارات الداشبورد مفتوحة مؤقتاً للمعاينة وبناء الواجهات */}
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<OverviewPage />} />
+        <Route path="skills" element={<MySkillsPage />} />
+        <Route path="wallet" element={<WalletPage />} />
+        <Route path="swaps" element={<SwapsPage />} />
+        <Route path="*" element={<OverviewPage />} />
       </Route>
 
-      {/* أي مسار آخر يوجه للداشبورد (الذي سيفحص التوكن ويوجه لـ /login تلقائياً إن لم يوجد) */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
